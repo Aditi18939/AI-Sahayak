@@ -8,20 +8,22 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Frontend and Backend connection
+# CORS Configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://ai-sahayak-kohl.vercel.app"
-],
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://ai-sahayak-kohl.vercel.app"
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# Home route
+# Home Route
 @app.get("/")
 def home():
     return {
@@ -30,13 +32,13 @@ def home():
     }
 
 
-# Health check
+# Health Check
 @app.get("/health")
 def health_check():
     return {"status": "healthy"}
 
 
-# Government schemes data
+# Government Schemes Data
 schemes = [
     {
         "id": 1,
@@ -81,13 +83,13 @@ schemes = [
 ]
 
 
-# Get all schemes
+# Get All Schemes
 @app.get("/schemes")
 def get_schemes():
     return schemes
 
 
-# Search schemes
+# Search Schemes
 @app.get("/search")
 def search_schemes(q: str = ""):
     query = q.lower().strip()
